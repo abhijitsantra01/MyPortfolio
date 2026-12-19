@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
@@ -36,27 +37,49 @@ export function Hero() {
               </motion.p>
             </div>
 
-            {/* 2. Name & 3. Role Subtitle */}
-            <div>
-              <div className="overflow-hidden">
-                <motion.h1
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...HERO_REVEAL_TRANSITION, delay: 0.06 }}
-                  className="text-5xl sm:text-6xl lg:text-[64px] font-semibold tracking-[-0.035em] leading-[1.05] text-text-primary"
-                >
-                  {PROFILE.name}
-                </motion.h1>
-              </div>
-              <div className="overflow-hidden">
-                <motion.p
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ ...HERO_REVEAL_TRANSITION, delay: 0.12 }}
-                  className="text-xl sm:text-2xl font-normal text-[var(--text-primary)]/85 mt-3"
-                >
-                  {PROFILE.headline}
-                </motion.p>
+            {/* 2. Portrait + Name & 3. Role Subtitle */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ ...HERO_REVEAL_TRANSITION, delay: 0.04 }}
+                className="relative h-32 w-32 sm:h-36 sm:w-36 shrink-0 overflow-hidden rounded-xl border border-border-hover bg-[#2A2D35] shadow-[var(--card-inset-highlight)]"
+              >
+                <Image
+                  src="/images/profile.jpg"
+                  alt={PROFILE.name}
+                  fill
+                  sizes="(max-width: 640px) 128px, 144px"
+                  priority
+                  className="hero-portrait-img object-cover object-[50%_20%] scale-[1.12] origin-[50%_24%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10"
+                />
+              </motion.div>
+
+              <div className="min-w-0">
+                <div className="overflow-hidden">
+                  <motion.h1
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ ...HERO_REVEAL_TRANSITION, delay: 0.06 }}
+                    className="text-3xl sm:text-4xl lg:text-[48px] font-semibold tracking-[-0.035em] leading-[1.08] text-text-primary"
+                  >
+                    {PROFILE.name}
+                  </motion.h1>
+                </div>
+                <div className="overflow-hidden">
+                  <motion.p
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ ...HERO_REVEAL_TRANSITION, delay: 0.12 }}
+                    className="text-base sm:text-lg lg:text-[20px] font-normal text-[var(--text-primary)]/85 mt-2"
+                  >
+                    {PROFILE.headline}
+                  </motion.p>
+                </div>
               </div>
             </div>
 

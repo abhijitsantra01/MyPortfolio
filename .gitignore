@@ -44,3 +44,7 @@ next-env.d.ts
 # local planning & agent docs (keep local only)
 /docs/
 AGENTS.md
+
+# local unused profile pictures
+/profile_photo.jpeg
+/profile_pic.jpeg
